@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Legend of Zelda — Cronologia Oficial</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 87'%3E%3Cpolygon points='50,0 75,43.3 25,43.3' fill='%23d4af37'/%3E%3Cpolygon points='25,43.3 50,86.6 0,86.6' fill='%23d4af37'/%3E%3Cpolygon points='75,43.3 100,86.6 50,86.6' fill='%23d4af37'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:         #050a0e;
+      --bg2:        #0a1218;
+      --bg3:        #101a22;
+      --bg4:        #182430;
+      --gold:       #d4af37;
+      --gold-light: #f0d060;
+      --gold-dim:   #7a6418;
+      --gold-glow:  rgba(212,175,55,0.22);
+      --green:      #22c97a;
+      --green-dim:  #0e5c38;
+      --green-glow: rgba(34,201,122,0.20);
+      --text:       #e8dcc8;
+      --text-dim:   #7a7060;
+      --c-origem:   #a78bfa;
+      --c-split:    #d4af37;
+      --c-child:    #4ade80;
+      --c-adult:    #60a5fa;
+      --c-fallen:   #f87171;
+      --c-wild:     #2dd4bf;
+      --radius:     10px;
+      --tr:         0.25s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 16px; line-height: 1.6; min-height: 100vh; overflow-x: hidden;
+    }
+
+    /* ── EPIC HYRULE BACKGROUND ── */
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        /* Triforce crown glow at top-center */
+        radial-gradient(ellipse 55% 30% at 50%  0%,   rgba(212,175,55,0.13)  0%, transparent 60%),
+        /* Deep Sacred Realm gold pillar */
+        radial-gradient(ellipse 18% 70% at 50% 30%,   rgba(212,175,55,0.05)  0%, transparent 70%),
+        /* Left forest deep shadow */
+        radial-gradient(ellipse 65% 60% at 0%   50%,  rgba(6,52,26,0.22)     0%, transparent 60%),
+        /* Right forest deep shadow */
+        radial-gradient(ellipse 65% 60% at 100% 60%,  rgba(6,44,22,0.18)     0%, transparent 60%),
+        /* Bottom Kokiri glow */
+        radial-gradient(ellipse 70% 35% at 50%  110%, rgba(22,120,62,0.12)   0%, transparent 55%),
+        /* Mid-left emerald bloom */
+        radial-gradient(ellipse 40% 30% at 12%  72%,  rgba(18,100,50,0.10)   0%, transparent 50%),
+        /* Mid-right emerald bloom */
+        radial-gradient(ellipse 40% 30% at 88%  65%,  rgba(14,80,40,0.08)    0%, transparent 50%);
+    }
+    /* Scan-line texture + animated slow aurora overlay */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.04) 3px,rgba(0,0,0,0.04) 4px),
+        /* Aurora sweep */
+        linear-gradient(105deg,
+          transparent 0%,
+          rgba(34,201,122,0.025) 30%,
+          rgba(212,175,55,0.03) 50%,
+          rgba(34,201,122,0.02) 70%,
+          transparent 100%);
+      background-size: 100% 4px, 300% 100%;
+      animation: auroraShift 18s ease-in-out infinite alternate;
+    }
+    @keyframes auroraShift {
+      0%   { background-position: 0 0, 0% 0%; }
+      100% { background-position: 0 0, 100% 0%; }
+    }
+
+    /* Floating light rays from top */
+    .bg-rays {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .bg-rays::before, .bg-rays::after {
+      content: ''; position: absolute;
+      top: -10%; left: 50%; width: 1px;
+      height: 120%; transform-origin: top center;
+      background: linear-gradient(to bottom, rgba(212,175,55,0.06), transparent);
+    }
+    .bg-rays::before {
+      transform: rotate(-22deg);
+      box-shadow:
+        -180px 0 80px 40px rgba(212,175,55,0.04),
+        180px  0 80px 40px rgba(212,175,55,0.04);
+      animation: rayBreath 10s ease-in-out infinite alternate;
+    }
+    .bg-rays::after {
+      transform: rotate(22deg);
+      box-shadow:
+        -120px 0 60px 30px rgba(34,201,122,0.03),
+        120px  0 60px 30px rgba(34,201,122,0.03);
+      animation: rayBreath 13s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes rayBreath {
+      0%   { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* Stars */
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .star {
+      position: absolute; background: #fff; border-radius: 50%;
+      animation: twinkle var(--dur,3s) ease-in-out infinite var(--delay,0s); opacity: 0;
+    }
+    .star.firefly { background: #6effc0; }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: var(--brightness,0.6); transform: scale(1); }
+    }
+
+    /* Wrapper */
+    .wrapper { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* Header */
+    header { text-align: center; padding: 60px 20px 36px; }
+    .header-triforce {
+      display: inline-block; margin-bottom: 20px;
+      filter: drop-shadow(0 0 22px rgba(212,175,55,0.65)) drop-shadow(0 0 8px rgba(34,201,122,0.2));
+      animation: floatTF 4s ease-in-out infinite;
+    }
+    @keyframes floatTF { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+
+    /* ── TYPOGRAPHY: H1 ── */
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 5vw, 3.2rem);
+      font-weight: 700; letter-spacing: 0.06em; line-height: 1.15; margin-bottom: 10px;
+      background: linear-gradient(180deg, #fff7c0 0%, #f0d060 25%, #d4af37 55%, #a07820 82%, #d4af37 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 20px rgba(212,175,55,0.55)) drop-shadow(0 2px 6px rgba(0,0,0,0.95));
+      animation: titlePulse 7s ease-in-out infinite;
+    }
+    @keyframes titlePulse {
+      0%,100%{ filter: drop-shadow(0 0 20px rgba(212,175,55,0.55)) drop-shadow(0 2px 6px rgba(0,0,0,0.95)); }
+      50%    { filter: drop-shadow(0 0 36px rgba(212,175,55,0.8)) drop-shadow(0 0 14px rgba(34,201,122,0.18)) drop-shadow(0 2px 6px rgba(0,0,0,0.95)); }
+    }
+
+    /* ── TYPOGRAPHY: SUBTITLE ── */
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.7rem, 2vw, 0.9rem);
+      letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 28px;
+      background: linear-gradient(90deg, #5a5040, #b0a080 35%, #d4af37 50%, #b0a080 65%, #5a5040 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmerFlow 9s linear infinite;
+    }
+    @keyframes shimmerFlow { 0%{background-position:100% 0} 100%{background-position:-150% 0} }
+
+    .info-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; border: 1.5px solid var(--gold-dim);
+      color: var(--gold); font-family: 'Cinzel', serif;
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 10px 22px; border-radius: 40px; cursor: pointer; transition: all var(--tr);
+    }
+    .info-btn:hover { background: var(--gold-glow); border-color: var(--gold); box-shadow: 0 0 20px var(--gold-glow); }
+    .info-btn svg { width: 16px; height: 16px; }
+
+    .divider {
+      width: 220px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), #f0d060, var(--gold-dim), transparent);
+      background-size: 200% 100%;
+      margin: 28px auto;
+      animation: dividerShimmer 5s ease-in-out infinite;
+    }
+    @keyframes dividerShimmer {
+      0%,100% { background-position: 0% 0%; box-shadow: 0 0 4px rgba(212,175,55,0.15); }
+      50%     { background-position: 100% 0%; box-shadow: 0 0 12px rgba(212,175,55,0.4), 0 0 4px rgba(34,201,122,0.1); }
+    }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tab {
+      font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 40px; border: 1.5px solid transparent;
+      background: var(--bg3); color: var(--text-dim); cursor: pointer; transition: all var(--tr); white-space: nowrap;
+    }
+    .tab:hover { color: var(--text); border-color: var(--text-dim); }
+    .tab.active {
+      background: var(--tab-color, var(--gold)); color: #000; border-color: transparent; font-weight: 700;
+      box-shadow: 0 0 16px color-mix(in srgb, var(--tab-color,var(--gold)) 50%, transparent);
+    }
+    .sort-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .sort-label { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); }
+    .sort-btn {
+      font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 6px; border: 1px solid var(--bg4);
+      background: var(--bg3); color: var(--text-dim); cursor: pointer; transition: all var(--tr);
+    }
+    .sort-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
+    .sort-btn.active { background: var(--bg4); color: var(--gold); border-color: var(--gold-dim); }
+
+    /* Spin-offs button */
+    .spinoff-row { display: flex; justify-content: center; }
+    .spinoff-btn {
+      font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 11px 36px; border-radius: 40px;
+      border: 1.5px solid var(--green-dim); background: transparent; color: var(--green);
+      cursor: pointer; transition: all var(--tr); position: relative; overflow: hidden;
+    }
+    .spinoff-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(34,201,122,0.1), transparent 60%);
+      opacity: 0; transition: opacity var(--tr);
+    }
+    .spinoff-btn:hover::before { opacity: 1; }
+    .spinoff-btn:hover { border-color: var(--green); box-shadow: 0 0 22px var(--green-glow); }
+    .spinoff-btn.active {
+      background: var(--green); color: #021008; border-color: transparent;
+      box-shadow: 0 0 28px var(--green-glow), 0 0 8px rgba(34,201,122,0.3);
+      text-shadow: none;
+    }
+
+    /* Section */
+    .timeline-section { margin-bottom: 48px; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+    .section-header {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--section-color, var(--gold-dim));
+      text-align: center;
+    }
+    .section-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--section-color, var(--gold)); flex-shrink: 0;
+      box-shadow: 0 0 8px var(--section-color,var(--gold)), 0 0 20px color-mix(in srgb, var(--section-color,var(--gold)) 40%, transparent);
+      animation: dotPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%,100%{ transform:scale(1); }
+      50%    { transform:scale(1.4); box-shadow: 0 0 18px var(--section-color,var(--gold)), 0 0 32px color-mix(in srgb, var(--section-color,var(--gold)) 25%, transparent); }
+    }
+
+    /* ── TYPOGRAPHY: SECTION TITLES ── */
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.88rem, 2.5vw, 1.1rem); font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--section-color, var(--gold));
+      text-shadow:
+        0 0 14px color-mix(in srgb, var(--section-color,var(--gold)) 65%, transparent),
+        0 0 4px  color-mix(in srgb, var(--section-color,var(--gold)) 30%, transparent),
+        0 1px 3px rgba(0,0,0,0.9);
+    }
+    .section-sub { font-family: 'EB Garamond', serif; font-size: 0.84rem; color: var(--text-dim); font-style: italic; }
+
+    /* Split banners */
+    .split-banner {
+      background: linear-gradient(135deg, rgba(212,175,55,0.07), rgba(212,175,55,0.02));
+      border: 1px solid rgba(212,175,55,0.18); border-radius: var(--radius);
+      padding: 18px 24px; margin: 32px 0; text-align: center; position: relative; overflow: hidden;
+    }
+    .split-banner::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+    }
+    .split-banner-title {
+      font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+      text-shadow: 0 0 12px rgba(212,175,55,0.45);
+    }
+    .split-banner-desc { font-size: 0.85rem; color: var(--text-dim); font-style: italic; }
+
+    .branches { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+    @media (max-width: 600px) { .branches { grid-template-columns: 1fr; } }
+    .branch-label {
+      text-align: center; padding: 10px; border-radius: 8px;
+      border: 1px solid var(--branch-color,var(--gold-dim));
+      background: color-mix(in srgb, var(--branch-color,var(--gold)) 8%, transparent);
+    }
+    .branch-label span {
+      font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--branch-color,var(--gold));
+      text-shadow: 0 0 8px color-mix(in srgb, var(--branch-color,var(--gold)) 50%, transparent);
+    }
+
+    /* Cards */
+    .cards-grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: stretch; }
+    .cards-grid .card { width: 360px; height: 244px; flex-shrink: 0; display: flex; flex-direction: column; }
+    .cards-grid .card.spinoff-card { height: auto; min-height: 244px; }
+
+    .card {
+      background: var(--bg2); border: 1px solid var(--bg4);
+      border-left: 3px solid var(--card-color,var(--gold-dim));
+      border-radius: var(--radius); padding: 18px 18px 16px;
+      transition: all var(--tr); position: relative; overflow: hidden;
+      animation: cardIn 0.4s ease both;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, var(--card-color,var(--gold-dim)), transparent); opacity: 0.6;
+    }
+    .card::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 60% 40% at 0% 0%, color-mix(in srgb, var(--card-color,var(--gold)) 6%, transparent), transparent);
+    }
+    .card:hover {
+      border-left-color: var(--card-color,var(--gold)); transform: translateY(-2px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 0 1px color-mix(in srgb, var(--card-color,var(--gold)) 20%, transparent);
+    }
+    @keyframes cardIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── TYPOGRAPHY: CARD ── */
+    .card-num {
+      font-family: 'Cinzel', serif; font-size: 0.62rem; color: var(--card-color,var(--gold-dim));
+      letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 6px; opacity: 0.8; text-align: center;
+    }
+    .card-name {
+      font-family: 'Cinzel', serif; font-size: clamp(0.82rem,2vw,0.97rem); font-weight: 600;
+      color: var(--text); line-height: 1.3; margin-bottom: 10px; text-align: center;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7); transition: text-shadow var(--tr);
+    }
+    .card:hover .card-name {
+      text-shadow: 0 0 10px color-mix(in srgb, var(--card-color,var(--gold)) 45%, transparent), 0 1px 4px rgba(0,0,0,0.7);
+    }
+    .card-meta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .badge-year {
+      font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+      background: linear-gradient(105deg,
+        color-mix(in srgb, var(--card-color,var(--gold)) 15%, transparent) 0%,
+        color-mix(in srgb, var(--card-color,var(--gold)) 30%, transparent) 40%,
+        color-mix(in srgb, var(--card-color,var(--gold)) 18%, transparent) 60%,
+        color-mix(in srgb, var(--card-color,var(--gold)) 10%, transparent) 100%);
+      background-size: 200% 100%;
+      color: var(--card-color,var(--gold));
+      border: 1px solid color-mix(in srgb, var(--card-color,var(--gold)) 30%, transparent);
+      padding: 2px 8px; border-radius: 20px;
+      animation: badgeShimmer 4s ease-in-out infinite;
+    }
+    @keyframes badgeShimmer {
+      0%,100% { background-position: 0% 0%; }
+      50%     { background-position: 100% 0%; }
+    }
+    .badge-timeline {
+      font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.08em;
+      color: var(--text-dim); background: var(--bg3); border: 1px solid var(--bg4);
+      padding: 2px 8px; border-radius: 20px;
+    }
+    .card-platforms { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; flex: 1; align-content: flex-start; }
+    .platform-tag {
+      font-size: 0.67rem; padding: 2px 7px; background: var(--bg3); border: 1px solid var(--bg4);
+      border-radius: 4px; color: var(--text-dim); transition: all var(--tr);
+    }
+    .card:hover .platform-tag { border-color: color-mix(in srgb, var(--card-color,var(--gold)) 20%, transparent); color: var(--text); }
+    .platform-tag.remaster {
+      color: color-mix(in srgb, var(--card-color,var(--gold)) 80%, var(--text));
+      border-color: color-mix(in srgb, var(--card-color,var(--gold)) 25%, transparent);
+      background: color-mix(in srgb, var(--card-color,var(--gold)) 6%, var(--bg3));
+    }
+
+    /* Spin-off card specifics */
+    .canon-badge {
+      font-family: 'Cinzel', serif; font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 20px;
+      background: color-mix(in srgb, var(--green) 14%, transparent);
+      color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 32%, transparent);
+    }
+    .canon-badge.alt { background: color-mix(in srgb,#fbbf24 12%,transparent); color:#fbbf24; border-color:color-mix(in srgb,#fbbf24 28%,transparent); }
+    .canon-badge.non { background: color-mix(in srgb,var(--text-dim) 10%,transparent); color:var(--text-dim); border-color:color-mix(in srgb,var(--text-dim) 18%,transparent); }
+    .canon-badge.japan { background: color-mix(in srgb,#f472b6 12%,transparent); color:#f472b6; border-color:color-mix(in srgb,#f472b6 26%,transparent); }
+
+    /* Tooltip */
+    .card-tooltip-trigger { margin-top: 10px; text-align: center; }
+    .tooltip-btn {
+      font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+      background: transparent; border: 1px solid var(--bg4); color: var(--text-dim);
+      border-radius: 4px; padding: 3px 10px; cursor: pointer; transition: all var(--tr);
+    }
+    .tooltip-btn:hover { border-color: var(--card-color,var(--green)); color: var(--card-color,var(--green)); }
+    .tooltip-panel {
+      display: none; margin-top: 8px;
+      background: var(--bg3); border: 1px solid color-mix(in srgb, var(--card-color,var(--green)) 22%, var(--bg4));
+      border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; color: var(--text);
+      line-height: 1.6; text-align: left; animation: ttIn 0.2s ease;
+    }
+    .tooltip-panel.open { display: block; }
+    @keyframes ttIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Stats */
+    .stats-bar {
+      display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap;
+      padding: 14px 20px; background: var(--bg2); border: 1px solid var(--bg4);
+      border-radius: var(--radius); margin-bottom: 28px; font-family: 'Cinzel', serif;
+    }
+    .stat-item { text-align: center; }
+    .stat-val {
+      font-size: 1.3rem; font-weight: 700; display: block;
+      background: linear-gradient(105deg, var(--gold-dim) 0%, var(--gold-light) 35%, #fffbe0 50%, var(--gold-light) 65%, var(--gold-dim) 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 6px rgba(212,175,55,0.35));
+      animation: statGoldSweep 6s ease-in-out infinite;
+    }
+    @keyframes statGoldSweep {
+      0%,100% { background-position: 0%   0%; }
+      50%     { background-position: 100% 0%; filter: drop-shadow(0 0 10px rgba(212,175,55,0.55)); }
+    }
+    .stat-lbl { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); }
+    .stat-sep { width: 1px; height: 30px; background: var(--bg4); }
+
+    /* Empty */
+    .empty { text-align: center; padding: 60px 20px; color: var(--text-dim); font-style: italic; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(6px);
+      z-index: 100; display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--bg2); border: 1px solid var(--gold-dim); border-radius: 14px;
+      max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 40px 36px 36px; position: relative;
+      box-shadow: 0 0 60px rgba(212,175,55,0.12), 0 0 20px rgba(34,201,122,0.05), 0 20px 60px rgba(0,0,0,0.7);
+      transform: translateY(20px); transition: transform 0.3s ease;
+      scrollbar-width: thin; scrollbar-color: var(--gold-dim) var(--bg3);
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+      background: var(--bg3); border: 1px solid var(--bg4); border-radius: 50%;
+      color: var(--text-dim); font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all var(--tr);
+    }
+    .modal-close:hover { background: var(--bg4); color: var(--text); }
+    .modal-triforce { text-align: center; margin-bottom: 20px; filter: drop-shadow(0 0 12px rgba(212,175,55,0.5)); }
+    .modal h2 {
+      font-family: 'Cinzel', serif; font-size: clamp(1rem,3vw,1.35rem); font-weight: 700;
+      text-align: center; margin-bottom: 8px;
+      background: linear-gradient(180deg, #ffe97a, #d4af37 60%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 10px rgba(212,175,55,0.35));
+    }
+    .modal-subtitle {
+      font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--text-dim); text-align: center; margin-bottom: 28px;
+    }
+    .modal-divider {
+      width: 100%; height: 1px; margin: 24px 0;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), rgba(34,201,122,0.2), var(--gold-dim), transparent);
+    }
+    .modal-section h3 {
+      font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--gold); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+      text-shadow: 0 0 8px rgba(212,175,55,0.3);
+    }
+    .modal-section h3 .dot { width:8px; height:8px; border-radius:50%; background:var(--dot-color,var(--gold)); box-shadow:0 0 8px var(--dot-color,var(--gold)); }
+    .modal-section p { font-size: 0.94rem; color: var(--text); line-height: 1.75; margin-bottom: 10px; }
+    .timeline-branches-modal { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px; }
+    @media (max-width: 500px) { .timeline-branches-modal { grid-template-columns: 1fr; } }
+    .branch-card-modal { padding: 14px; border-radius: 8px; border: 1px solid var(--bc,var(--gold-dim)); background: color-mix(in srgb, var(--bc,var(--gold)) 6%, transparent); }
+    .branch-card-modal .b-title { font-family:'Cinzel',serif; font-size:0.68rem; font-weight:600; letter-spacing:0.1em; color:var(--bc,var(--gold)); text-transform:uppercase; margin-bottom:6px; text-shadow:0 0 6px color-mix(in srgb,var(--bc,var(--gold)) 40%,transparent); }
+    .branch-card-modal .b-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--gold-dim), var(--green-dim)); border-radius: 3px; }
+
+    /* Footer */
+    footer { text-align: center; padding: 20px; font-size: 0.78rem; color: var(--text-dim); font-style: italic; border-top: 1px solid var(--bg4); margin-top: 40px; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .modal { padding: 28px 20px 24px; }
+      .section-sub { display: none; }
+      .cards-grid .card, .cards-grid .card.spinoff-card { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="bg-rays"></div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-triforce">
+      <svg width="52" height="46" viewBox="0 0 100 87"><polygon points="50,2 73,41 27,41" fill="#d4af37"/><polygon points="27,45 50,84 4,84" fill="#d4af37"/><polygon points="73,45 96,84 50,84" fill="#d4af37"/></svg>
+    </div>
+    <h2>A Fissura do Tempo em Hyrule</h2>
+    <p class="modal-subtitle">Por que existem três linhas do tempo?</p>
+    <div class="modal-section">
+      <h3><span class="dot" style="--dot-color:var(--gold)"></span>O Início de Tudo</h3>
+      <p>As aventuras de Zelda existem em um universo compartilhado: a história começa com a deusa Hylia e a criação do mundo, passa pela era de Skyward Sword e chega, enfim, ao jogo que mudaria tudo — <strong style="color:var(--gold)">Ocarina of Time</strong>.</p>
+      <p>Nele, o herói Link enfrenta o grande vilão Ganondorf num embate que define o destino de Hyrule. Mas o que acontece a seguir não segue um único caminho — e é aí que a cronologia se divide em três.</p>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-section">
+      <h3><span class="dot" style="--dot-color:var(--c-origem)"></span>A Batalha Final de Ocarina of Time</h3>
+      <p>Na batalha decisiva, há três desfechos possíveis que a <em>Historia de Hyrule</em> — o guia oficial da Nintendo — reconhece como ramificações reais da cronologia:</p>
+    </div>
+    <div class="timeline-branches-modal">
+      <div class="branch-card-modal" style="--bc:var(--c-child)"><div class="b-title">🌿 Linha da Infância</div><div class="b-desc">Link vence Ganon e é enviado de volta à infância pelas Sete Sábias. Ele avisa a Princesa Zelda sobre os planos de Ganondorf antes que o mal se concretize. A história continua com <em>Majora's Mask</em> e <em>Twilight Princess</em>.</div></div>
+      <div class="branch-card-modal" style="--bc:var(--c-adult)"><div class="b-title">🌊 Linha da Vida Adulta</div><div class="b-desc">Link vence Ganon, mas permanece no futuro. Hyrule é salvo, mas o Herói parte. Sem proteção, o reino enfrenta uma nova ameaça — e os deuses inundam Hyrule. A história continua com <em>The Wind Waker</em>.</div></div>
+      <div class="branch-card-modal" style="--bc:var(--c-fallen)"><div class="b-title">💀 Herói Derrotado</div><div class="b-desc">Link é derrotado por Ganon. As Sete Sábias selam Ganondorf no Sagrado Reino, mas Hyrule permanece vulnerável. A história continua séculos depois com <em>A Link to the Past</em>.</div></div>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-section">
+      <h3><span class="dot" style="--dot-color:var(--c-wild)"></span>A Era da Convergência</h3>
+      <p>Muito tempo após todas as três linhas, os rastros do tempo se tornam tão distantes que as histórias convergem para uma nova era — a de <strong style="color:var(--c-wild)">Breath of the Wild</strong> e <strong style="color:var(--c-wild)">Tears of the Kingdom</strong>. A Nintendo intencionalmente deixou a conexão exata ambígua.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+  <header>
+    <div class="header-triforce">
+      <svg width="72" height="62" viewBox="0 0 100 87"><polygon points="50,2 73,41 27,41" fill="#d4af37"/><polygon points="27,45 50,84 4,84" fill="#d4af37"/><polygon points="73,45 96,84 50,84" fill="#d4af37"/></svg>
+    </div>
+    <h1>The Legend of Zelda</h1>
+    <p class="subtitle">Cronologia Oficial — Historia de Hyrule</p>
+    <button class="info-btn" id="openModal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Por que três linhas do tempo?
+    </button>
+    <div class="divider"></div>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-val" id="statTotal">21</span><span class="stat-lbl" id="lblTotal">Títulos Canônicos</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-val" id="statFirst">1986</span><span class="stat-lbl" id="lblFirst">Primeiro Lançamento</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-val" id="statRecent">2024</span><span class="stat-lbl" id="lblRecent">Mais Recente</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-val" id="statExtra">38</span><span class="stat-lbl" id="lblExtra">Anos de História</span></div>
+  </div>
+
+  <div class="controls">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="all"    style="--tab-color:var(--gold)">Todos</button>
+      <button class="tab" data-filter="origem"        style="--tab-color:var(--c-origem)">Origem</button>
+      <button class="tab" data-filter="split"         style="--tab-color:var(--c-split)">Ocarina of Time</button>
+      <button class="tab" data-filter="child"         style="--tab-color:var(--c-child)">Linha da Infância</button>
+      <button class="tab" data-filter="adult"         style="--tab-color:var(--c-adult)">Linha da Vida Adulta</button>
+      <button class="tab" data-filter="fallen"        style="--tab-color:var(--c-fallen)">Herói Derrotado</button>
+      <button class="tab" data-filter="wild"          style="--tab-color:var(--c-wild)">Era da Convergência</button>
+    </div>
+    <div class="sort-row" id="sortRow">
+      <span class="sort-label">Ordenar:</span>
+      <button class="sort-btn active" data-sort="timeline">Linha do Tempo</button>
+      <button class="sort-btn" data-sort="year">Ano de Lançamento</button>
+      <button class="sort-btn" data-sort="console">Console</button>
+    </div>
+    <div class="spinoff-row">
+      <button class="spinoff-btn" id="spinoffBtn">✦ Spin-Offs</button>
+    </div>
+  </div>
+
+  <div id="gameContainer"></div>
+
+  <footer>
+    Baseado na <em>Historia de Hyrule</em> (Nintendo, 2011) e na <em>Encyclopedia Hyrule</em> (2018).
+    Spin-offs não integram a linha do tempo canônica, com exceção de <em>Age of Imprisonment</em> (2025).
+  </footer>
+</div>
+
+<script>
+const SECTIONS=[
+  {id:'origem',color:'var(--c-origem)',label:'Origem — Era da Deusa Hylia',     sub:'Antes do ponto de fissura'},
+  {id:'split', color:'var(--c-split)', label:'Ponto de Divisão — Ocarina of Time',sub:'O jogo que dividiu o tempo'},
+  {id:'child', color:'var(--c-child)', label:'Linha da Infância',               sub:'Link retorna ao passado'},
+  {id:'adult', color:'var(--c-adult)', label:'Linha da Vida Adulta',            sub:'O herói parte, Hyrule é inundado'},
+  {id:'fallen',color:'var(--c-fallen)',label:'Linha do Herói Derrotado',        sub:'Link falha. Ganon domina.'},
+  {id:'wild',  color:'var(--c-wild)',  label:'Era da Convergência',             sub:'Além das três ramificações'},
+];
+
+const GAMES=[
+  {id:'ss',   section:'origem',order:1, name:'The Legend of Zelda: Skyward Sword',year:2011,
+   platforms:[{name:'Wii',r:0},{name:'Switch (HD)',r:1}]},
+  {id:'mc',   section:'origem',order:2, name:'The Legend of Zelda: The Minish Cap',year:2004,
+   platforms:[{name:'Game Boy Advance',r:0},{name:'Wii U (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'fs',   section:'origem',order:3, name:'The Legend of Zelda: Four Swords',year:2002,
+   platforms:[{name:'Game Boy Advance',r:0},{name:'DSiWare (Edição de Aniversário)',r:1}]},
+  {id:'oot',  section:'split', order:4, name:'The Legend of Zelda: Ocarina of Time',year:1998,
+   platforms:[{name:'Nintendo 64',r:0},{name:'iQue Player',r:0},{name:"GameCube (Collector's Edition)",r:1},{name:'Wii (Virtual Console)',r:1},{name:'3DS (Ocarina of Time 3D)',r:1},{name:'Wii U (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'mm',   section:'child', order:5, name:"The Legend of Zelda: Majora's Mask",year:2000,
+   platforms:[{name:'Nintendo 64',r:0},{name:"GameCube (Collector's Edition)",r:1},{name:'Wii (Virtual Console)',r:1},{name:"3DS (Majora's Mask 3D)",r:1},{name:'Wii U (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'tp',   section:'child', order:6, name:'The Legend of Zelda: Twilight Princess',year:2006,
+   platforms:[{name:'GameCube',r:0},{name:'Wii',r:0},{name:'Wii U (HD)',r:1}]},
+  {id:'fsa',  section:'child', order:7, name:'The Legend of Zelda: Four Swords Adventures',year:2004,
+   platforms:[{name:'GameCube',r:0}]},
+  {id:'ww',   section:'adult', order:8, name:'The Legend of Zelda: The Wind Waker',year:2002,
+   platforms:[{name:'GameCube',r:0},{name:'Wii U (HD)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'ph',   section:'adult', order:9, name:'The Legend of Zelda: Phantom Hourglass',year:2007,
+   platforms:[{name:'Nintendo DS',r:0},{name:'Switch (NSO)',r:1}]},
+  {id:'st',   section:'adult', order:10,name:'The Legend of Zelda: Spirit Tracks',year:2009,
+   platforms:[{name:'Nintendo DS',r:0},{name:'Switch (NSO)',r:1}]},
+  {id:'alttp',section:'fallen',order:11,name:'The Legend of Zelda: A Link to the Past',year:1991,
+   platforms:[{name:'Super Nintendo',r:0},{name:'Game Boy Advance (+ Four Swords)',r:1},{name:'Wii (Virtual Console)',r:1},{name:'Wii U (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'oa',   section:'fallen',order:12,name:'The Legend of Zelda: Oracle of Ages',year:2001,
+   platforms:[{name:'Game Boy Color',r:0},{name:'3DS (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'os',   section:'fallen',order:13,name:'The Legend of Zelda: Oracle of Seasons',year:2001,
+   platforms:[{name:'Game Boy Color',r:0},{name:'3DS (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'la',   section:'fallen',order:14,name:"The Legend of Zelda: Link's Awakening",year:1993,
+   platforms:[{name:'Game Boy',r:0},{name:'Game Boy Color (DX)',r:1},{name:'Switch (Remake)',r:1}]},
+  {id:'albw', section:'fallen',order:15,name:'The Legend of Zelda: A Link Between Worlds',year:2013,
+   platforms:[{name:'Nintendo 3DS',r:0}]},
+  {id:'tfh',  section:'fallen',order:16,name:'The Legend of Zelda: Tri Force Heroes',year:2015,
+   platforms:[{name:'Nintendo 3DS',r:0}]},
+  // ✅ Posição confirmada: após Tri Force Heroes, antes do LoZ original
+  {id:'eow',  section:'fallen',order:17,name:'The Legend of Zelda: Echoes of Wisdom',year:2024,
+   platforms:[{name:'Nintendo Switch',r:0}]},
+  {id:'tloz', section:'fallen',order:18,name:'The Legend of Zelda',year:1986,
+   platforms:[{name:'NES / Famicom Disk System',r:0},{name:'Game Boy Advance (Classic)',r:1},{name:'Wii (Virtual Console)',r:1},{name:'Wii U (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'z2',   section:'fallen',order:19,name:'Zelda II: The Adventure of Link',year:1987,
+   platforms:[{name:'NES / Famicom Disk System',r:0},{name:'Game Boy Advance (Classic)',r:1},{name:'Wii (Virtual Console)',r:1},{name:'Wii U (Virtual Console)',r:1},{name:'Switch (NSO)',r:1}]},
+  {id:'botw', section:'wild',  order:20,name:'The Legend of Zelda: Breath of the Wild',year:2017,
+   platforms:[{name:'Nintendo Switch',r:0},{name:'Wii U',r:0},{name:'Switch 2 (Enhanced Port)',r:1}]},
+  {id:'totk', section:'wild',  order:21,name:'The Legend of Zelda: Tears of the Kingdom',year:2023,
+   platforms:[{name:'Nintendo Switch',r:0},{name:'Switch 2 (Enhanced Port)',r:1}]},
+];
+
+const SPINOFF_GROUPS=[
+  {id:'warriors',color:'var(--c-child)',label:'⚔️ Série Hyrule Warriors',sub:'Hack-and-slash musou • 2014–2025',
+   desc:'Crossover entre o universo Zelda e o gameplay de Dynasty Warriors (Omega Force / Koei Tecmo). Os dois primeiros são universos alternativos; o terceiro é o primeiro spin-off Warriors declarado canônico pela Nintendo.',
+   games:[
+    {name:'Hyrule Warriors',year:2014,platforms:'Wii U | 3DS (Legends, 2016) | Switch (Definitive Ed., 2018)',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'O primeiro jogo da série Warriors ambientado em Hyrule. Mistura personagens de múltiplas eras — de Skyward Sword a Twilight Princess — numa batalha épica. É tecnicamente colocado no fim da Linha da Infância, mas a Nintendo o trata como universo próprio, separado da linha principal.'},
+    {name:'Hyrule Warriors: Age of Calamity',year:2020,platforms:'Nintendo Switch',canon:'alt',canonLabel:'Linha Alternativa',
+     tooltip:'Prequel de Breath of the Wild ambientado 100 anos antes do jogo original. Porém, o uso de viagem no tempo por um guardião cria uma linha do tempo alternativa onde os Champions sobrevivem — incompatível com os eventos de BotW. Universo paralelo oficial, não a história real dos eventos.'},
+    {name:'Hyrule Warriors: Age of Imprisonment',year:2025,platforms:'Nintendo Switch 2',canon:'canon',canonLabel:'✦ Canônico Confirmado',
+     tooltip:'Primeiro jogo Warriors declarado explicitamente canônico pela Nintendo. Narra a Guerra do Aprisionamento vista em Tears of the Kingdom, com o Rei Rauru e a Sábia Zelda. Ambientado na fundação de Hyrule, milhares de anos antes de BotW. Expande a lore oficial de maneira definitiva.'},
+  ]},
+  {id:'cadence',color:'var(--c-adult)',label:'🎵 Cadence of Hyrule',sub:'Rhythm roguelike • Switch 2019',
+   desc:'Crossover entre Zelda e Crypt of the NecroDancer. Desenvolvido pelo estúdio indie Brace Yourself Games com licença oficial da Nintendo — a primeira vez que a Nintendo licenciou Zelda para um desenvolvedor independente criar um jogo principal.',
+   games:[
+    {name:'Cadence of Hyrule: Crypt of the NecroDancer feat. The Legend of Zelda',year:2019,platforms:'Nintendo Switch',canon:'alt',canonLabel:'Ambiguamente Canônico',
+     tooltip:'Jogo rítmico roguelike onde Link, Zelda e Cadence exploram Hyrule movendo-se ao ritmo da música. O desenvolvedor afirmou que "tem um certo lugar na cronologia de Zelda" mas a Nintendo nunca confirmou cânone oficial. Usa personagens e locais reais da série em aventura original.'},
+  ]},
+  {id:'cdi',color:'var(--c-fallen)',label:'📀 Jogos Philips CD-i',sub:'Ação / Plataforma • 1993–1994',
+   desc:'Resultado de uma negociação malsucedida entre Nintendo e Philips para um periférico CD-ROM do SNES. Desenvolvidos sem supervisão da Nintendo e explicitamente não reconhecidos na cronologia oficial.',
+   games:[
+    {name:'Link: The Faces of Evil',year:1993,platforms:'Philips CD-i',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'Side-scroller protagonizado por Link em Koridai. Desenvolvido pela Animation Magic sem envolvimento da Nintendo. Famoso pelas cutscenes de animação bizarras que se tornaram memes clássicos da internet. Nunca reconhecido na linha do tempo oficial.'},
+    {name:'Zelda: The Wand of Gamelon',year:1993,platforms:'Philips CD-i',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'Lançado no mesmo dia que Faces of Evil, com Zelda como protagonista. Mesmo motor, mesma qualidade questionável — e as mesmas cutscenes que viraram memes. Zelda parte sozinha para resgatar Link e seu pai. Um dos jogos mais infames do catálogo Zelda.'},
+    {name:"Zelda's Adventure",year:1994,platforms:'Philips CD-i',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'Diferente dos dois anteriores, usa perspectiva top-down parecida com o Zelda original. Zelda viaja pelo reino de Tolemac para resgatar Link de Ganon. Desenvolvido pela Viridis Corp. Tido como o pior dos três CD-i, com problemas graves de desempenho e controles ruins.'},
+  ]},
+  {id:'satellaview',color:'#f59e0b',label:'🛰️ Satellaview — BS Zelda',sub:'Transmissão via satélite • 1995–1997 • Japão',
+   desc:'Jogos transmitidos via satélite para o periférico Satellaview do Super Famicom. Inacessíveis hoje em sua forma original, com narração ao vivo. Nunca lançados fora do Japão.',
+   games:[
+    {name:'BS The Legend of Zelda',year:1995,platforms:'Satellaview (Super Famicom) — Japão',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'Versão remixada do Zelda original com novo protagonista chamado "BS" e voice acting ao vivo via SoundLink. Transmitido em episódios semanais em 1995. Os dados de jogo eram perdidos após cada transmissão, tornando-o essencialmente inacessível hoje.'},
+    {name:'BS Zelda: Ancient Stone Tablets',year:1997,platforms:'Satellaview (Super Famicom) — Japão',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'Remix de A Link to the Past ambientado 6 anos após os eventos do jogo original, com nova heroína. Também conhecido como "Zelda and the Ancient Stone Tablets". Transmitido em quatro episódios em 1997 com narração em tempo real via SoundLink.'},
+  ]},
+  {id:'tingle',color:'#f472b6',label:'🧝 Série Tingle',sub:'Aventura & RPG • DS / DSi 2006–2009',
+   desc:"Série spin-off protagonizada por Tingle, o personagem amante de fadas introduzido em Majora's Mask. Todos os jogos foram exclusivos do mercado japonês e/ou europeu.",
+   games:[
+    {name:"Freshly-Picked Tingle's Rosy Rupeeland",year:2006,platforms:'Nintendo DS — Japão / Europa',canon:'japan',canonLabel:'Não-canônico',
+     tooltip:'Aventura dungeon-crawler onde Tingle deve acumular Rupees para construir uma torre e se tornar uma fada. Tem combate automático e mecânicas de troca. O mais próximo de um Zelda tradicional dos jogos Tingle. Nunca lançado nos EUA.'},
+    {name:"Tingle's Balloon Fight DS",year:2007,platforms:'Nintendo DS — Japão (Club Nintendo)',canon:'japan',canonLabel:'Japão Exclusivo',
+     tooltip:'Versão Tingle do clássico Balloon Fight do NES. Distribuído exclusivamente como brinde do Club Nintendo japonês em 2007. Extremamente raro e nunca comercializado.'},
+    {name:'Too Much Tingle Pack',year:2009,platforms:'DSiWare — Japão',canon:'japan',canonLabel:'Japão Exclusivo',
+     tooltip:'Coletânea de mini-aplicativos com Tingle para o DSi: calculadora, cronômetro, adivinhador de fortuna e lançador de moedas. Mais um utilitário estilizado do que um jogo propriamente dito.'},
+    {name:"Ripened Tingle's Balloon Trip of Love",year:2009,platforms:'Nintendo DS — Japão',canon:'japan',canonLabel:'Japão Exclusivo',
+     tooltip:"RPG / simulador de namoro protagonizado por Tingle. Baseado no conto do Mágico de Oz: Tingle cai em um mundo de fantasia e deve encontrar a Princesa para escapar. Tom completamente diferente do resto da série Zelda — e curiosamente bem-avaliado no Japão."},
+  ]},
+  {id:'accessories',color:'#94a3b8',label:'🎯 Acessórios & Periféricos',sub:'Títulos de acessório ou distribuição exclusiva',
+   desc:'Jogos desenvolvidos como vitrine para acessórios específicos do Nintendo ou distribuídos em canais exclusivos como o programa de fidelidade My Nintendo.',
+   games:[
+    {name:"Link's Crossbow Training",year:2007,platforms:'Wii — bundle exclusivo com Wii Zapper',canon:'non',canonLabel:'Sem narrativa canônica',
+     tooltip:'Série de galerias de tiro ambientadas nos cenários de Twilight Princess. Desenvolvido pelo próprio time Zelda da Nintendo como vitrine para o acessório Wii Zapper. Nunca vendido separadamente. Surpreendentemente bem-avaliado por críticos que esperavam um simples tech demo.'},
+    {name:'My Nintendo Picross: The Legend of Zelda: Twilight Princess',year:2016,platforms:'Nintendo 3DS — My Nintendo exclusivo',canon:'non',canonLabel:'Sem narrativa canônica',
+     tooltip:'Jogo de puzzle no estilo Picross com arte de Twilight Princess. Exclusivo para membros do programa My Nintendo no Japão, disponível mediante resgate de pontos. Lançado junto com o Twilight Princess HD para Wii U em 2016.'},
+  ]},
+  {id:'lcd',color:'#64748b',label:'⌚ LCD & Hardware Especial',sub:'Game & Watch / hardware comemorativo',
+   desc:'Jogos em hardware de LCD ou unidades comemorativas de aniversário. Curiosidades históricas essenciais para a coleção definitiva da franquia.',
+   games:[
+    {name:'Zelda (Game & Watch)',year:1989,platforms:'Game & Watch Multi Screen',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'Jogo LCD de tela dupla onde Link protege a Princesa de criaturas. Desenvolvido pela própria Nintendo. Um dos mais famosos da linha Game & Watch. Relançado como bonus desbloqueável em Game & Watch Gallery 4 (GBA, 2002).'},
+    {name:'The Legend of Zelda Game Watch',year:1989,platforms:'Nelsonic Wristwatch',canon:'non',canonLabel:'Não-canônico',
+     tooltip:'Relógio de pulso com versão simplificada do Zelda original integrada. Desenvolvido pela Nelsonic Industries sob licença Nintendo. Uma curiosidade histórica raríssima — Zelda literalmente no pulso.'},
+    {name:'Game & Watch: The Legend of Zelda',year:2021,platforms:'Hardware dedicado — edição limitada',canon:'non',canonLabel:'Coletânea',
+     tooltip:"Hardware comemorativo do 35º aniversário da série. Contém The Legend of Zelda, Zelda II: The Adventure of Link, Link's Awakening DX e uma versão Zelda do jogo clássico Vermin do Game & Watch original. Item de colecionador, não um novo jogo."},
+  ]},
+];
+
+let activeFilter='all', activeSort='timeline', spinoffMode=false;
+
+function spawnStars(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<100;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*1.8+0.4;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--dur:${(Math.random()*4+2).toFixed(1)}s;--delay:${(Math.random()*6).toFixed(1)}s;--brightness:${(Math.random()*0.5+0.15).toFixed(2)}`;c.appendChild(s);}
+  for(let i=0;i<18;i++){const s=document.createElement('div');s.className='star firefly';s.style.cssText=`left:${Math.random()*100}%;top:${40+Math.random()*60}%;width:2px;height:2px;--dur:${(Math.random()*5+3).toFixed(1)}s;--delay:${(Math.random()*8).toFixed(1)}s;--brightness:${(Math.random()*0.3+0.1).toFixed(2)}`;c.appendChild(s);}
+}
+
+const getSC=id=>(SECTIONS.find(s=>s.id===id)||{}).color||'var(--gold-dim)';
+const getSL=id=>(SECTIONS.find(s=>s.id===id)||{}).label||id;
+
+function sortG(games){
+  if(activeSort==='year') return [...games].sort((a,b)=>a.year-b.year||a.order-b.order);
+  return [...games].sort((a,b)=>a.order-b.order);
+}
+
+function renderCard(game,idx){
+  const color=getSC(game.section);
+  const plats=game.platforms.map(p=>`<span class="platform-tag ${p.r?'remaster':''}">${p.name}</span>`).join('');
+  const tb=(activeSort!=='timeline'||activeFilter==='all')?`<span class="badge-timeline">${getSL(game.section).split('—')[0].trim()}</span>`:'';
+  return `<div class="card" style="--card-color:${color};animation-delay:${idx*0.03}s">
+    <div class="card-num">Nº ${String(game.order).padStart(2,'0')}</div>
+    <div class="card-name">${game.name}</div>
+    <div class="card-meta"><span class="badge-year">${game.year}</span>${tb}</div>
+    <div class="card-platforms">${plats}</div>
+  </div>`;
+}
+
+function renderSpinoffCard(g,color,idx){
+  const cc=g.canon==='canon'?'':g.canon==='alt'?' alt':g.canon==='japan'?' japan':' non';
+  const tid='tt_'+Math.random().toString(36).slice(2);
+  return `<div class="card spinoff-card" style="--card-color:${color};animation-delay:${idx*0.04}s">
+    <div class="card-name">${g.name}</div>
+    <div class="card-meta"><span class="badge-year" style="--card-color:${color}">${g.year}</span><span class="canon-badge${cc}">${g.canonLabel}</span></div>
+    <div class="card-platforms">${g.platforms.split(' | ').map(p=>`<span class="platform-tag">${p}</span>`).join('')}</div>
+    <div class="card-tooltip-trigger">
+      <button class="tooltip-btn" onclick="toggleTT('${tid}',this)">ℹ Sobre este jogo</button>
+      <div class="tooltip-panel" id="${tid}">${g.tooltip}</div>
+    </div>
+  </div>`;
+}
+
+function toggleTT(id,btn){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('open');
+  btn.textContent=el.classList.contains('open')?'✕ Fechar':'ℹ Sobre este jogo';
+}
+
+function renderByTimeline(games){
+  const ord=SECTIONS.map(s=>s.id);
+  const grp={};
+  games.forEach(g=>{if(!grp[g.section])grp[g.section]=[];grp[g.section].push(g);});
+  let html='',idx=0;
+  const showSplit=activeFilter==='all'&&activeSort==='timeline';
+  ord.forEach(sid=>{
+    const list=grp[sid]; if(!list?.length) return;
+    const sec=SECTIONS.find(s=>s.id===sid),color=sec.color;
+    if(showSplit&&sid==='child') html+=`
+      <div class="split-banner">
+        <div class="split-banner-title">⚡ Ponto de Fissura Temporal</div>
+        <div class="split-banner-desc">O desfecho de Ocarina of Time divide a cronologia em três ramificações distintas</div>
+      </div>
+      <div class="branches">
+        <div class="branch-label" style="--branch-color:var(--c-child)"><span>🌿 Linha da Infância</span></div>
+        <div class="branch-label" style="--branch-color:var(--c-adult)"><span>🌊 Vida Adulta</span></div>
+        <div class="branch-label" style="--branch-color:var(--c-fallen)"><span>💀 Herói Derrotado</span></div>
+      </div>`;
+    html+=`<div class="timeline-section">
+      <div class="section-header" style="--section-color:${color}">
+        <div class="section-dot"></div>
+        <div class="section-title">${sec.label}</div>
+        <div class="section-sub">${list.length} título${list.length>1?'s':''}</div>
+      </div>
+      <div class="cards-grid">${sortG(list).map((g,i)=>renderCard(g,idx++)).join('')}</div>
+    </div>`;
+  });
+  return html||`<div class="empty">Nenhum jogo encontrado.</div>`;
+}
+
+function renderFlat(games){
+  const s=sortG(games);
+  if(!s.length) return `<div class="empty">Nenhum jogo encontrado.</div>`;
+  return `<div class="cards-grid">${s.map((g,i)=>renderCard(g,i)).join('')}</div>`;
+}
+
+const CONSOLES=[
+  {id:'nes',     name:'NES / Famicom Disk System', year:1983,icon:'🕹️',match:p=>p.includes('NES')||p.includes('Famicom')},
+  {id:'gb',      name:'Game Boy',                  year:1989,icon:'🎮',match:p=>p==='Game Boy'},
+  {id:'snes',    name:'Super Nintendo',            year:1990,icon:'🕹️',match:p=>p.includes('Super Nintendo')},
+  {id:'n64',     name:'Nintendo 64',               year:1996,icon:'🎮',match:p=>p.includes('Nintendo 64')},
+  {id:'gbc',     name:'Game Boy Color',            year:1998,icon:'🎮',match:p=>p.includes('Game Boy Color')},
+  {id:'gba',     name:'Game Boy Advance',          year:2001,icon:'🎮',match:p=>p.includes('Game Boy Advance')},
+  {id:'gc',      name:'GameCube',                  year:2001,icon:'🟣',match:p=>p.includes('GameCube')},
+  {id:'ique',    name:'iQue Player',               year:2003,icon:'🕹️',match:p=>p.includes('iQue')},
+  {id:'ds',      name:'Nintendo DS',               year:2004,icon:'🎮',match:p=>p.includes('Nintendo DS')},
+  {id:'wii',     name:'Wii',                       year:2006,icon:'🎯',match:p=>p==='Wii'||(p.includes('Wii (')&&!p.includes('Wii U'))},
+  {id:'dsiware', name:'DSiWare',                   year:2008,icon:'🎮',match:p=>p.includes('DSiWare')},
+  {id:'3ds',     name:'Nintendo 3DS',              year:2011,icon:'🎮',match:p=>p.includes('3DS')},
+  {id:'wiiu',    name:'Wii U',                     year:2012,icon:'🟦',match:p=>p.includes('Wii U')},
+  {id:'switch',  name:'Nintendo Switch',           year:2017,icon:'🔴',match:p=>p.includes('Switch')&&!p.includes('Switch 2')},
+  {id:'switch2', name:'Nintendo Switch 2',         year:2025,icon:'🔵',match:p=>p.includes('Switch 2')},
+];
+const CC=['#c084fc','#a78bfa','#818cf8','#60a5fa','#38bdf8','#34d399','#4ade80','#facc15','#fb923c','#f87171','#e879f9','#a78bfa','#60a5fa','#2dd4bf','#22c97a'];
+
+function renderByConsole(games){
+  const grp={};CONSOLES.forEach(c=>{grp[c.id]=[];});
+  games.forEach(game=>game.platforms.forEach(p=>CONSOLES.filter(c=>c.match(p.name)).forEach(c=>{if(!grp[c.id].find(e=>e.id===game.id))grp[c.id].push(game);})));
+  let html='',ci=0;
+  CONSOLES.forEach(c=>{
+    const list=grp[c.id];if(!list.length)return;
+    const color=CC[ci%CC.length];ci++;
+    const sorted=[...list].sort((a,b)=>a.year-b.year||a.order-b.order);
+    html+=`<div class="timeline-section">
+      <div class="section-header" style="--section-color:${color}">
+        <div class="section-dot"></div>
+        <div class="section-title">${c.icon} ${c.name}</div>
+        <div class="section-sub">Lançado em ${c.year} · ${sorted.length} título${sorted.length>1?'s':''}</div>
+      </div>
+      <div class="cards-grid">${sorted.map((game,i)=>{
+        const sc=getSC(game.section),tl=getSL(game.section).split('—')[0].trim();
+        return `<div class="card" style="--card-color:${color};animation-delay:${i*0.03}s">
+          <div class="card-num">Nº ${String(game.order).padStart(2,'0')}</div>
+          <div class="card-name">${game.name}</div>
+          <div class="card-meta"><span class="badge-year" style="--card-color:${color}">${game.year}</span><span class="badge-timeline" style="color:${sc}">${tl}</span></div>
+          <div class="card-platforms">${game.platforms.map(p=>`<span class="platform-tag ${p.r?'remaster':''}">${p.name}</span>`).join('')}</div>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
+  });
+  return html||`<div class="empty">Nenhum jogo encontrado.</div>`;
+}
+
+function renderSpinoffs(){
+  return SPINOFF_GROUPS.map(g=>{
+    let idx=0;
+    return `<div class="timeline-section">
+      <div class="section-header" style="--section-color:${g.color}">
+        <div class="section-dot"></div>
+        <div class="section-title">${g.label}</div>
+        <div class="section-sub">${g.games.length} título${g.games.length>1?'s':''}</div>
+      </div>
+      <p style="text-align:center;color:var(--text-dim);font-style:italic;font-size:0.88rem;margin-bottom:18px;font-family:'EB Garamond',serif">${g.desc}</p>
+      <div class="cards-grid">${g.games.map(sg=>renderSpinoffCard(sg,g.color,idx++)).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function updateStats(total, first, recent, extra, lblTotal, lblFirst, lblRecent, lblExtra) {
+  document.getElementById('statTotal').textContent  = total;
+  document.getElementById('statFirst').textContent  = first;
+  document.getElementById('statRecent').textContent = recent;
+  document.getElementById('statExtra').textContent  = extra;
+  document.getElementById('lblTotal').textContent   = lblTotal;
+  document.getElementById('lblFirst').textContent   = lblFirst;
+  document.getElementById('lblRecent').textContent  = lblRecent;
+  document.getElementById('lblExtra').textContent   = lblExtra;
+}
+
+function render(){
+  const el=document.getElementById('gameContainer');
+  if(spinoffMode){
+    el.innerHTML=renderSpinoffs();
+    const allSO = SPINOFF_GROUPS.flatMap(g=>g.games);
+    const soYears = allSO.map(g=>g.year);
+    updateStats(
+      allSO.length,
+      Math.min(...soYears),
+      Math.max(...soYears),
+      SPINOFF_GROUPS.length,
+      'Spin-offs Catalogados',
+      'Spin-off Mais Antigo',
+      'Lançamento Mais Recente',
+      'Categorias'
+    );
+    return;
+  }
+  const filtered=activeFilter==='all'?GAMES:GAMES.filter(g=>g.section===activeFilter);
+  const years = filtered.map(g=>g.year);
+  updateStats(
+    filtered.length,
+    filtered.length ? Math.min(...years) : 1986,
+    filtered.length ? Math.max(...years) : 2024,
+    38,
+    activeFilter==='all' ? 'Títulos Canônicos' : 'Títulos Nesta Linha',
+    'Primeiro Lançamento',
+    'Mais Recente',
+    activeFilter==='all' ? 'Anos de História' : 'Jogos Filtrados'
+  );
+  el.innerHTML=activeSort==='console'?renderByConsole(filtered):activeSort==='timeline'?renderByTimeline(filtered):renderFlat(filtered);
+}
+
+document.getElementById('tabs').addEventListener('click',e=>{
+  const btn=e.target.closest('.tab');if(!btn)return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active'); activeFilter=btn.dataset.filter;
+  if(spinoffMode){spinoffMode=false;document.getElementById('spinoffBtn').classList.remove('active');}
+  render();
+});
+
+document.querySelector('.sort-row').addEventListener('click',e=>{
+  const btn=e.target.closest('.sort-btn');if(!btn)return;
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); activeSort=btn.dataset.sort;
+  if(spinoffMode){spinoffMode=false;document.getElementById('spinoffBtn').classList.remove('active');}
+  render();
+});
+
+document.getElementById('spinoffBtn').addEventListener('click',()=>{
+  spinoffMode=!spinoffMode;
+  document.getElementById('spinoffBtn').classList.toggle('active',spinoffMode);
+  if(spinoffMode){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  }else{
+    document.querySelector('.tab[data-filter="all"]').classList.add('active');
+    document.querySelector('.sort-btn[data-sort="timeline"]').classList.add('active');
+    activeFilter='all';activeSort='timeline';
+  }
+  render();
+});
+
+document.getElementById('openModal').addEventListener('click',()=>{document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';});
+const closeModal=()=>{document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';};
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('modalOverlay'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+spawnStars();
+render();
+</script>
+</body>
+</html>
